@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #070A11;
+    color: #F8FAFC;
+    font-family: 'Inter', sans-serif;
+    perspective: 1200px;
+  }
+}
+
+/* 3D Cyber Forensics Glass & Panel Utilities */
+.panel-3d {
+  background: linear-gradient(135deg, rgba(16, 23, 38, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%);
+  border: 1px solid rgba(30, 44, 74, 0.8);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.85), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 2px 0 rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-3d:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 240, 255, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.panel-3d-cyan {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(16, 23, 38, 0.95) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 12px 35px -8px rgba(0, 240, 255, 0.15), inset 0 1px 1px 0 rgba(0, 240, 255, 0.3);
+}
+
+.panel-3d-purple {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(16, 23, 38, 0.95) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 12px 35px -8px rgba(168, 85, 247, 0.15), inset 0 1px 1px 0 rgba(168, 85, 247, 0.3);
+}
+
+/* Holographic radar grid overlay */
+.hologram-grid {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+}
+
+.hologram-scanline {
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 240, 255, 0.04) 51%);
+  background-size: 100% 4px;
+}
+
+/* Beveled metallic edges */
+.bevel-edge {
+  position: relative;
+}
+.bevel-edge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070A11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2C4A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s infinite ease-in-out;
+}
